@@ -2,8 +2,8 @@
 set -eu
 
 project_root=${0:A:h:h:h}
-suite_root=/Users/Dilan/eda/wire-to-decision/oss-cad-suite
-source "$suite_root/environment"
+suite_root=${OSS_CAD_SUITE_ROOT:-/Users/Dilan/eda/wire-to-decision/oss-cad-suite}
+[ -f "$suite_root/environment" ] && source "$suite_root/environment"
 
 mkdir -p "$project_root/reports/memory_spike"
 

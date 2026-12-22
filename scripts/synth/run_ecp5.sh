@@ -4,7 +4,8 @@ set -euo pipefail
 stage="${1:-all}"
 repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$repo_root"
-source /Users/Dilan/eda/wire-to-decision/oss-cad-suite/environment
+oss_env="${OSS_CAD_ENV:-/Users/Dilan/eda/wire-to-decision/oss-cad-suite/environment}"
+[ -f "$oss_env" ] && source "$oss_env"
 yosys_datdir="$(yosys-config --datdir)"
 
 build_dir="build/ecp5"
